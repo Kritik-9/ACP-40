@@ -1,0 +1,30 @@
+from tkinter import *
+from datetime import date
+checkin = Tk()
+checkin.title("Workshop Checkin")
+checkin.geometry("400x400")
+frame = Frame(width = 400, height = 200, bg = "light blue")
+l1 = Label(master = frame, text = "Account Holder ID:", width = 15, fg = "white", bg = "black")
+l2 = Label(master = frame, text = "Account Email:", width = 15, fg = "white", bg = "black")
+l3 = Label(master = frame, text = "Account Password:", width = 15, fg = "white", bg = "black")
+e1 = Entry(master = frame)
+e2 = Entry(master = frame)
+e3 = Entry(master = frame, show = "*")
+def display():
+    name = e1.get()
+    m1 = "Hey "+name
+    m2 = "\nWelcome to your account!\nHow may we assist you?"
+    tb.insert(END, m1)
+    tb.insert(END, m2)
+tb = Text(height = "3", bg = "black", fg = "white")
+b1 = Button(text = "Log in to account", command = display)
+frame.place(x = 20, y = 0)
+l1.place(x=20,y=20)
+e1.place(x=150,y=20)
+l2.place(x=20,y=80)
+e2.place(x=150,y=80)
+l3.place(x=20,y=140)
+e3.place(x=150,y=140)
+b1.place(x=130,y=210)
+tb.place(y=250)
+checkin.mainloop()
